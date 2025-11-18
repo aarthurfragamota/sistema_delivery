@@ -71,3 +71,19 @@ export async function handleExcluirPedido(req, res) {
         return res.status(500).json({error: "Falha ao excluir pedido"});
     }
 }
+
+export async function handleListarPedidosRestaurante(req, res) {
+    const idRestaurante = parseInt(req.params.idRestaurante);
+
+    if (isNaN(idRestaurante)) {
+        return res.status(400).json({error: "ID do restaurante inválido"});
+    }
+
+    try {
+        const pedidos = await PedidoService.buscarPedidosPorRestaurante(idRestaurante);
+        return res.status(200).json(pedidos);
+    } catch (error) {
+        console.error("Erro ao buscar pedidos: ", error);
+        return res.status(500).json({error: "Erro interno ao buscar pedidos"});
+    }
+}

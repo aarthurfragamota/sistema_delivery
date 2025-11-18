@@ -2,7 +2,7 @@ import { database } from "../Config/Database.js";
 import { pedidos } from "../Model/Pedido.js";
 import { itensPedido } from "../Model/ItemPedido.js";
 import { cardapio } from "../Model/ItemCardapio.js";
-import { eq, inArray, sql } from "drizzle-orm"
+import { eq, inArray, sql, desc } from "drizzle-orm"
 
 function calcularSubTotal(item) {
     return parseFloat(item.precoUnitario) * item.quantidade;
@@ -87,4 +87,20 @@ export async function atualizarStatusPedido(pedidoId, novoStatus) {
 export async function excluirPedido(pedidoId) {
     const resultado = await database.delete(pedidos).where(eq(pedidos.id, pedidoId));
     return {success: true, message: `Pedido ${pedidoId} excluido com sucesso.`};
+}
+
+export async function buscarPedidosPorRestaurante(idRestaurante) {
+    const listaPedidos = await database.query.pedidos.findMany({
+        where: eq(pedidos.idRestaurante, idRestaurante),
+        orderBy: [desc(pedidos.realizadoEm)],
+        with: {
+            itens: true,
+            cliente: {
+                with: {
+                    cliente: true
+                }
+            }
+        }
+    });
+    return listaPedidos;
 }

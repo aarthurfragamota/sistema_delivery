@@ -16,7 +16,10 @@ class Server {
             pedidos: '/api/pedidos',
         };
 
-        this.cone
+        this.conectarDB();
+        this.middlewares();
+        this.routes();
+        this.handleNotFound();
     }
 
     async conectarDB() {
@@ -26,6 +29,12 @@ class Server {
         } catch (error) {
             console.error('Falha ao conectar ao banco de dados', error);
         }
+    }
+
+    middlewares() {
+        this.app.use(cors());
+        this.app.use(express.json());
+        this.app.use(express.urlencoded({extended: true}));
     }
 
     routes() {
@@ -48,4 +57,4 @@ class Server {
     }
 }
 
-export default Server;
+export default Server

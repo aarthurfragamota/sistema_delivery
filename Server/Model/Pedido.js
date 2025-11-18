@@ -12,7 +12,15 @@ export const pedidos = mysqlTable("pedidos", {
     realizadoEm: timestamp("realizado_em").defaultNow(),
 })
 
-export const relacionamentoPedidos = relations(pedidos, ({many}) => ({
+export const relacionamentoPedidos = relations(pedidos, ({many, one}) => ({
     itens: many(itensPedido),
+    cliente: one(users, {
+        fields: [pedidos.idCliente],
+        references: [users.id],
+    }),
+    restaurante: one(restaurantes, {
+        fields: [pedidos.idRestaurante],
+        references: [restaurantes.id],
+    }),
 }));
 
