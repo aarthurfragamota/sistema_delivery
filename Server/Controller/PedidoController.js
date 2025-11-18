@@ -1,9 +1,14 @@
 import * as PedidoService from "../Service/PedidoService.js";
 
 export async function handleCriarPedido(req, res) {
-    const {idCliente, idRestaurante, itens} = req.body;
-    try {
-        const resultado = await PedidoService.criarPedido(idCliente, idRestaurante, itens);
+    const {idCliente, idRestaurante, itens, enderecoEntrega} = req.body;
+
+    if (!enderecoEntrega) {
+            return res.status(400).json({error: "Endereço de entrega é obrigatório"});
+        }
+        
+    try {    
+        const resultado = await PedidoService.criarPedido(idCliente, idRestaurante, itens, enderecoEntrega);
         return res.status(201).json({
             message: "Pedido criado com sucesso",
             pedido: resultado

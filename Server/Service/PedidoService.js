@@ -8,7 +8,7 @@ function calcularSubTotal(item) {
     return parseFloat(item.precoUnitario) * item.quantidade;
 }
 
-export async function criarPedido(idCliente, idRestaurante, itens) {
+export async function criarPedido(idCliente, idRestaurante, itens, enderecoEntregaString) {
     if (!itens || itens.length === 0) {
         throw new Error("O pedido deve conter pelo menos um item");
     }
@@ -46,6 +46,8 @@ export async function criarPedido(idCliente, idRestaurante, itens) {
             idCliente: idCliente,
             idResturante: idRestaurante,
             statusPedido: 'em preparo',
+            valorTotal: totalPedido.toFixed(2),
+            enderecoEntrega: enderecoEntregaString,
         }).returning({id: pedidos.id});
 
         const pedidoId = novoPedido.id;

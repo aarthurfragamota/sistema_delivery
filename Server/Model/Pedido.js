@@ -1,4 +1,4 @@
-import { mysqlTable, int, timestamp, varchar, mysqlEnum } from "drizzle-orm/mysql-core";
+import { mysqlTable, int, timestamp, decimal, mysqlEnum, text } from "drizzle-orm/mysql-core";
 import { relations } from "drizzle-orm";
 import { itensPedido } from "./ItemPedido.js";
 import { restaurantes } from "./Restaurante.js";
@@ -9,6 +9,8 @@ export const pedidos = mysqlTable("pedidos", {
     idCliente: int("id_cliente").references(() => users.id).notNull(),
     idRestaurante: int("id_restaurante").references(() => restaurantes.id).notNull(),
     statusPedido: mysqlEnum('status', ['em preparo', 'a caminho', 'entregue']).notNull(),
+    valorTotal: decimal("valor_total", {precision: 10, scale: 2}).notNull(),
+    enderecoEntrega: text("endereco_entrega").notNull(),
     realizadoEm: timestamp("realizado_em").defaultNow(),
 })
 
